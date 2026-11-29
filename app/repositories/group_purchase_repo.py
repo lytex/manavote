@@ -16,8 +16,11 @@ class GroupPurchaseRepository:
         return self.conn.execute('SELECT * FROM group_purchase_components WHERE group_purchase_id = ? ORDER BY position, id', (purchase_id,)).fetchall()
 
     def component_totals(self, purchase_id):
-        return self.conn.execute('''SELECT c.id, c.name, c.unit_price, COALESCE(SUM(q.quantity), 0) AS total_quantity
-            FROM group_purchase_components c LEFT JOIN group_purchase_quantities q ON q.component_id = c.id
+        return self.conn.execute('''SELECT c.id, c.name, c.unit_price, COALESCE(SUM(q.quantity), 0) AS total_quantity,
+            gp.is_donation, gp.contribution_type, gp.fixed_contribution, gp.participant_limit
+            FROM group_purchase_components c 
+            LEFT JOIN group_purchase_quantities q ON q.component_id = c.id
+            LEFT JOIN group_purchases gp ON gp.id = c.group_purchase_id
             WHERE c.group_purchase_id = ? GROUP BY c.id, c.name, c.position ORDER BY c.position, c.id''', (purchase_id,)).fetchall()
 
     def orders(self, component_id):

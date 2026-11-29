@@ -139,7 +139,11 @@
     {% for component in purchase.components %}
     <section class="component">
         <div class="component-row">
-            <div><strong>{{ component.name }}</strong><br><span class="proposal-meta">{{ 'Unit price'|lang }}: €{{ component.unit_price|currency }} · {{ 'Total units'|lang }}: {{ component.total_quantity }}</span></div>
+            <div><strong>{{ component.name }}</strong><br><span class="proposal-meta">{{ 'Unit price'|lang }}: €{{ component.unit_price|currency }} · {{ 'Total units'|lang }}: {{ component.total_quantity }}</span>
+            {% if component.is_donation %}
+                · <strong>{{ 'Donation'|lang }}: {{ 'Fixed contribution'|lang }} €{{ component.fixed_contribution }} · {{ 'Participant limit'|lang }}: {{ component.participant_limit }}</strong>
+            {% endif %}
+            </div>
             {% if purchase.status == 'open' %}<form class="quantity-form" data-order-total="{{ purchase.order_total_cents }}" data-unit-price="{{ component.unit_price_cents }}" data-current-quantity="{{ component.user_quantity }}" data-cap="{{ '12500' if purchase.cap_at_125 else '' }}" data-preview-label="{{ 'New order total'|lang }}" data-over-label="{{ 'Over the €125 limit'|lang }}" method="post" action="{{ url_for('group_purchases.set_quantity', purchase_id=purchase.id) }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="component_id" value="{{ component.id }}">
