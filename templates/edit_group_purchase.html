@@ -41,17 +41,16 @@
         </div>
         <button id="add-edit-cost" class="btn btn-secondary" type="button" style="margin-bottom:12px;">+ {{ 'Add shared cost'|lang }}</button><br>
         <div class="limits-section">
-            <h3 class="section-title">{{ 'Limits'|lang }}</h3>
+            <h2>{{ 'Limits'|lang }}</h2>
             <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if purchase.cap_at_125 %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
             <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ purchase.participant_limit or 5 }}" required></label>
+            <h2>{{ 'Donation settings'|lang }}</h2>
             <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"> {{ 'This is a donation'|lang }}</label>
-            {% if purchase.is_donation %}
-                <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ purchase.fixed_contribution or 2 }}" required></label>
-                <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
-                    <option value="fixed"{% if purchase.contribution_type == 'fixed' %} selected{% endif %}>Fixed</option>
-                    <option value="percentage"{% if purchase.contribution_type == 'percentage' %} selected{% endif %}>Percentage</option>
-                </select></label>
-            {% endif %}
+            <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ purchase.fixed_contribution or 2 }}" required></label>
+            <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
+                <option value="fixed"{% if purchase.contribution_type == 'fixed' %} selected{% endif %}>Fixed</option>
+                <option value="percentage"{% if purchase.contribution_type == 'percentage' %} selected{% endif %}>Percentage</option>
+            </select></label>
         </div>
         <p>{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         <div class="button-row">
