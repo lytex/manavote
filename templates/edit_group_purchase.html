@@ -43,19 +43,18 @@
         <label for="join-member-limit">{{ 'Close joining after this many members (optional)'|lang }}</label>
         <input id="join-member-limit" name="join_member_limit" type="number" min="1" max="10000" value="{{ purchase.join_member_limit or '' }}">
         <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if purchase.cap_at_125 %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
-        <div class="donation-options" style="margin:8px 0; padding:8px; background:#3a3a3a; border-radius:4px;">
-            <label><input type="checkbox" name="is_donation" value="1"{% if purchase.is_donation %} checked{% endif %}> {{ 'This is a donation'|lang }}</label>
-            {% if purchase.is_donation %}
-                <div style="margin-top:4px;">
-                    <label>{{ 'Fixed contribution'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ purchase.fixed_contribution or 2 }}" required></label>
-                    <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ purchase.participant_limit or 5 }}" required></label>
-                    <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
-                        <option value="fixed"{% if purchase.contribution_type == 'fixed' %} selected{% endif %}>Fixed</option>
-                        <option value="percentage"{% if purchase.contribution_type == 'percentage' %} selected{% endif %}>Percentage</option>
-                    </select></label>
-                </div>
-            {% endif %}
-        </div>
+        {% if purchase.is_donation %}
+            <div style="margin-top:4px; margin-bottom:8px; padding:8px; background:#3a3a3a; border-radius:4px;">
+                <strong>{{ 'Donation terms'|lang }}:</strong> {{ 'The purchased items will become property of Makespace.'|lang }}
+                <br>
+                <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ purchase.fixed_contribution or 2 }}" required></label>
+                <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ purchase.participant_limit or 5 }}" required></label>
+                <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
+                    <option value="fixed"{% if purchase.contribution_type == 'fixed' %} selected{% endif %}>Fixed</option>
+                    <option value="percentage"{% if purchase.contribution_type == 'percentage' %} selected{% endif %}>Percentage</option>
+                </select></label>
+            </div>
+        {% endif %}
         <p>{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         <div class="button-row">
             <button class="btn" type="submit">{{ 'Save'|lang }}</button>

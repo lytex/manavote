@@ -35,6 +35,7 @@ TELEGRAM_POLICIES = {
     "copy_proposal": TelegramPolicy.CONFIRMED_ADMIN_WRITE,
     "copy_poll": TelegramPolicy.CONFIRMED_ADMIN_WRITE,
     "copy_group_purchase": TelegramPolicy.CONFIRMED_ADMIN_WRITE,
+    "contribute_to_group_purchase": TelegramPolicy.MEMBER_WRITE,
     "create_proposal": TelegramPolicy.CONFIRMED_ADMIN_WRITE,
     "create_poll": TelegramPolicy.CONFIRMED_ADMIN_WRITE,
     "update_voting_settings": TelegramPolicy.CONFIRMED_ADMIN_WRITE,
