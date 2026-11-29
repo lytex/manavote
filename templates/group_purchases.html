@@ -29,21 +29,8 @@
         <label for="image">{{ 'Image optional JPG PNG only'|lang }}</label>
         <input id="image" type="file" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
         <label for="payment_method">{{ 'Payment method (optional)'|lang }}</label>
-        <input id="payment_method" name="payment_method" maxlength="250" value="{{ submitted.get('payment_method', '') }}" placeholder="{{ 'Payment method placeholder'|lang }}">
+        <input id="payment_method" name="payment_method" maxlength="250" value="{{ submitted.get('payment_method', '') }}" placeholder="{{ 'Payment method placeholder'|lang }}>
         <h2>{{ 'Components and prices'|lang }}</h2>
-        <div class="donation-options" style="margin:12px 0; padding:8px; background:#3a3a3a; border-radius:4px;">
-            <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"{% if submitted.get('is_donation') %} checked{% endif %}> {{ 'This is a donation, the purchased items will become property of Makespace.'|lang }}</label>
-            {% if submitted.get('is_donation') %}
-                <div style="margin-top:4px;">
-                    <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
-                    <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ submitted.get('participant_limit', '5') }}" required></label>
-                    <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
-                        <option value="fixed"{% if submitted.get('contribution_type') == 'fixed' %} selected{% endif %}>Fixed</option>
-                        <option value="percentage"{% if submitted.get('contribution_type') == 'percentage' %} selected{% endif %}>Percentage</option>
-                    </select></label>
-                </div>
-            {% endif %}
-        </div>
         <p class="hint">{{ 'Component rows help'|lang }}</p>
         <div id="component-rows">
             {% for component_name, component_price in submitted_components %}
