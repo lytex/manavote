@@ -44,7 +44,7 @@ TRANSLATIONS = {
         "Group purchases": "Group purchases",
         "Group purchases intro": "Create a shared order with several options. Each member can indicate how many units they want.",
         "Group purchase example": "Batteries",
-        "Group purchase description placeholder": "Add supplier, price, deadline or any useful details",
+        "Group purchase description placeholder": "Add supplier, price or any useful details",
         "Components (one per line)": "Options or components (one per line)",
         "Components help": "Use one component per line as name | unit price. For example: AA | 2.50. The price is optional.",
         "Create group purchase": "Create group purchase",
