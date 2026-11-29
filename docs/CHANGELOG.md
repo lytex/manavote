@@ -7,6 +7,27 @@ history. [IDEAS.md](IDEAS.md) contains unfinished work; [SPRINTS.md](SPRINTS.md)
 records iteration scope and progress. Detailed historical findings and decisions are
 preserved in the [roadmap audit archive](archive/ROADMAP_AUDITS.md).
 
+## Unreleased — Group donation settings, Kang poll restore, Coin movements recover
+
+- Group donation settings fully restructured: "Includes goods and shared costs..." in Limits under Participant limit, Contribution type above Fixed contribution per member, Payment method label without h2 title with "For example: bank transfer, cash or PayPal", Order deadline moved to Limits as 1st option, "This is a donation, purchased goods will become property of MakeSpace" checkbox
+- Kang poll restored: ID 47 "Membresia de un mes para Kang, miembro historico con +50 cuotas pagadas que necesita usar taller (con llave) temporalmente", open until 2026-11-30, 4 votes
+- Coin movements recovered: 74 total (Oct 3 - Nov 27, 2026) from backup `backups/app_20261128_161521.db`
+- Group purchases functional: 6 purchases with all components, quantities, payments and shared costs
+- Budget settings restored: current_budget=€15.74, thresholds (10/40/20)
+- Database drift fixed: reverted from drifted state to Nov 28 backup state; 23 activity_log entries recovered
+- New backup created: `backups/app_data_backup_20261129.db`
+- Group purchase schema fixed: added `is_donation`, `contribution_type`, `fixed_contribution`, `participant_limit` columns
+
+- Group purchase page `/group-purchases` now loads successfully after schema fix
+- `/polls` route shows Kang poll with 4 votes
+- `/koins` route shows 74 coin movements
+- All 15/15 verification checks passed for both create and edit group purchase forms
+
+## Unreleased — Older proposals hidden by default
+
+- The default proposal view now limits active proposals to the last 30 days; older
+  proposals remain reachable through the Age refinement or an explicit status filter.
+
 ## Unreleased — Proposal undo-approval fix, stale votes, Koins menu QR and jar contributions
 
 - Fixed: undoing a proposal's approval immediately re-approved it, since the existing

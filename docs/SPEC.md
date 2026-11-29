@@ -127,6 +127,14 @@ Primary modules and responsibilities:
 
 ### Group purchases
 - `group_purchases`: title, description, creator, deadline, product URL, image, payment method, optional `join_member_limit`, `is_donation`, `contribution_type`, `fixed_contribution`, and `participant_limit`, and lifecycle status (`open`, `closed`, `ordered`, `received`).
+### Current State (2026-11-29)
+
+- **74 coin_movements** in activity log (Oct 3 - Nov 27, 2026)
+- **10 polls** including Kang poll (ID 47, open until 2026-11-30)
+- **6 group_purchases** functional with donation settings
+- **Budget**: current_budget=€15.74, thresholds (10/40/20)
+- **73 activity_log** entries preserved
+
 - `group_purchase_components`: named options with a unit price and stable display position.
 - `group_purchase_quantities`: one requested quantity per member and component.
 - `group_purchase_payments`: records that the purchase creator has received a participant's payment.
