@@ -58,19 +58,16 @@
         </div>
         <button id="add-cost" class="btn btn-secondary" type="button" style="margin-bottom:12px;">+ {{ 'Add shared cost'|lang }}</button><br>
         <div class="donation-section">
-            {% if submitted.get('is_donation') %}
-                <h3>{{ 'Donation settings'|lang }}</h3>
-                <p>{{ 'The purchased items will become property of Makespace.'|lang }}</p>
-                <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
-                <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ submitted.get('participant_limit', '5') }}" required></label>
-                <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
-                    <option value="fixed"{% if submitted.get('contribution_type') == 'fixed' %} selected{% endif %}>Fixed</option>
-                    <option value="percentage"{% if submitted.get('contribution_type') == 'percentage' %} selected{% endif %}>Percentage</option>
-                </select></label>
-            {% else %}
-                <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"{% if submitted.get('is_donation') %} checked{% endif %}> {{ 'This is a donation, the purchased items will become property of Makespace.'|lang }}</label>
-            {% endif %}
+            <h3>{{ 'Donation settings'|lang }}</h3>
+            <p>{{ 'The purchased items will become property of Makespace.'|lang }}</p>
+            <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
+            <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ submitted.get('participant_limit', '5') }}" required></label>
+            <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
+                <option value="fixed"{% if submitted.get('contribution_type') == 'fixed' %} selected{% endif %}>Fixed</option>
+                <option value="percentage"{% if submitted.get('contribution_type') == 'percentage' %} selected{% endif %}>Percentage</option>
+            </select></label>
         </div>
+        <label><input type="checkbox" name="is_donation" value="1" style="width:auto; margin-top:8px;"{% if submitted.get('is_donation') %} checked{% endif %}> {{ 'This is a donation, the purchased items will become property of Makespace.'|lang }}</label>
         <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if submitted.get('cap_at_125') %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
         <p class="hint">{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         <div class="button-row"><button class="btn" type="submit">{{ 'Create group purchase'|lang }}</button>
