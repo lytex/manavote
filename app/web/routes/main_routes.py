@@ -119,6 +119,7 @@ TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_BOT_USERNAME = os.environ.get("TELEGRAM_BOT_USERNAME", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 TELEGRAM_THREAD_ID = os.environ.get("TELEGRAM_THREAD_ID", "")
+TELEGRAM_POLL_THREAD_ID = os.environ.get("TELEGRAM_POLL_THREAD_ID", "351")
 TELEGRAM_ADMIN_ID = os.environ.get("TELEGRAM_ADMIN_ID", "")
 TELEGRAM_WEBHOOK_SECRET = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")
 ADMIN_API_KEY = os.environ.get("ADMIN_API_KEY", "")
@@ -242,9 +243,10 @@ def record_proposal_vote(proposal_id, member_id, vote, source="web"):
     )
 
 
-def send_telegram_message(message, poll_id=None, options=None):
+def send_telegram_message(message, poll_id=None, options=None, thread_id=None):
+    tid = thread_id or TELEGRAM_THREAD_ID
     return telegram_messaging_service.send_telegram_message(
-        TelegramClient, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TELEGRAM_THREAD_ID, message, poll_id, options
+        TelegramClient, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, tid, message, poll_id, options
     )
 
 

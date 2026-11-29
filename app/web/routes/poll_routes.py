@@ -18,7 +18,7 @@ def polls_page():
         for expired_poll_id in expired_poll_ids:
             message = legacy.build_poll_results_message(conn, expired_poll_id)
             if message:
-                legacy.send_telegram_message(message)
+                legacy.send_telegram_message(message, thread_id=legacy.TELEGRAM_POLL_THREAD_ID)
         if request.method == 'POST':
             poll_id = request.form.get('poll_id', type=int)
             if not legacy.is_web_poll_voting_enabled():
