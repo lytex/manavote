@@ -56,19 +56,18 @@
         </div>
         <button id="add-cost" class="btn btn-secondary" type="button" style="margin-bottom:12px;">+ {{ 'Add shared cost'|lang }}</button><br>
         <div class="limits-section">
-            <h3>{{ 'Limits'|lang }}</h3>
+            <h3 class="section-title">{{ 'Limits'|lang }}</h3>
             <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if submitted.get('cap_at_125') %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
             <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ submitted.get('participant_limit', '5') }}" required></label>
-        </div>
-        <div class="donation-section">
-            <h3>{{ 'Donation settings'|lang }}</h3>
-            <p>{{ 'The purchased items will become property of Makespace.'|lang }}</p>
-            <label><input type="checkbox" name="is_donation" value="1"{% if submitted.get('is_donation') %} checked{% endif %} style="width:auto;"> {{ 'This is a donation, the purchased items will become property of Makespace.'|lang }}</label>
-            <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
-            <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
-                <option value="fixed"{% if submitted.get('contribution_type') == 'fixed' %} selected{% endif %}>Fixed</option>
-                <option value="percentage"{% if submitted.get('contribution_type') == 'percentage' %} selected{% endif %}>Percentage</option>
-            </select></label>
+            <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"{% if submitted.get('is_donation') %} checked{% endif %}> {{ 'This is a donation'|lang }}</label>
+            {% if submitted.get('is_donation') %}
+                <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
+                <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
+                    <option value="fixed"{% if submitted.get('contribution_type') == 'fixed' %} selected{% endif %}>Fixed</option>
+                    <option value="percentage"{% if submitted.get('contribution_type') == 'percentage' %} selected{% endif %}>Percentage</option>
+                </select></label>
+            {% endif %}
+            <p class="hint">{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         </div>
         <p class="hint">{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         <div class="button-row"><button class="btn" type="submit">{{ 'Create group purchase'|lang }}</button>
@@ -193,7 +192,7 @@
                         {% elif purchase.status == 'received' %}<span class="proposal-meta">{{ 'Awaiting collection'|lang }}</span>
                         {% else %}<span class="proposal-meta">{{ 'Awaiting shipment'|lang }}</span>{% endif %}
                         {% if purchase.status == 'received' and purchase.created_by == session.member_id %}
-                        <form method="post" action="{{ url_for('group_purchases.update_delivery', purchase_id=purchase.id, member_id=debt.member_id) }}>
+                        <form method="post" action="{{ url_for('group_purchases.update_delivery', purchase_id=purchase.id, member_id=debt.member_id) }}">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="delivered" value="{{ '0' if debt.delivered_at else '1' }}">
                             <button class="btn btn-secondary" type="submit">{{ ('Undo delivery' if debt.delivered_at else 'Mark delivered')|lang }}</button>
                         </form>
