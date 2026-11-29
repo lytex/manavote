@@ -28,8 +28,11 @@
         <input id="url" type="url" name="url" value="{{ submitted.get('url', '') }}" placeholder="{{ 'Product URL placeholder'|lang }}">
         <label for="image">{{ 'Image optional JPG PNG only'|lang }}</label>
         <input id="image" type="file" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+        <h2>{{ 'Payment method'|lang }}</h2>
         <label for="payment_method">{{ 'Payment method (optional)'|lang }}</label>
-        <input id="payment_method" name="payment_method" maxlength="250" value="{{ submitted.get('payment_method', '') }}" placeholder="{{ 'Payment method placeholder'|lang }}>
+        <input id="payment_method" name="payment_method" maxlength="250" value="{{ submitted.get('payment_method', '') }}" placeholder="{{ 'Payment method placeholder'|lang }}">
+        <label for="deadline">{{ 'Order deadline (optional)'|lang }}</label>
+        <input id="deadline" type="date" name="deadline" value="{{ submitted.get('deadline', '') }}">
         <h2>{{ 'Components and prices'|lang }}</h2>
         <p class="hint">{{ 'Component rows help'|lang }}</p>
         <div id="component-rows">
@@ -54,21 +57,21 @@
             {% endfor %}
         </div>
         <button id="add-cost" class="btn btn-secondary" type="button" style="margin-bottom:12px;">+ {{ 'Add shared cost'|lang }}</button><br>
-        <label for="deadline">{{ 'Order deadline (optional)'|lang }}</label>
-        <input id="deadline" type="date" name="deadline" value="{{ submitted.get('deadline', '') }}">
-        <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if submitted.get('cap_at_125') %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
-        {% if submitted.get('is_donation') %}
-            <div style="margin-top:4px; margin-bottom:8px; padding:8px; background:#3a3a3a; border-radius:4px;">
-                <strong>{{ 'Donation terms'|lang }}:</strong> {{ 'The purchased items will become property of Makespace.'|lang }}
-                <br>
+        <div class="donation-section">
+            {% if submitted.get('is_donation') %}
+                <h3>{{ 'Donation settings'|lang }}</h3>
+                <p>{{ 'The purchased items will become property of Makespace.'|lang }}</p>
                 <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
                 <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ submitted.get('participant_limit', '5') }}" required></label>
                 <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
                     <option value="fixed"{% if submitted.get('contribution_type') == 'fixed' %} selected{% endif %}>Fixed</option>
                     <option value="percentage"{% if submitted.get('contribution_type') == 'percentage' %} selected{% endif %}>Percentage</option>
                 </select></label>
-            </div>
-        {% endif %}
+            {% else %}
+                <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"{% if submitted.get('is_donation') %} checked{% endif %}> {{ 'This is a donation, the purchased items will become property of Makespace.'|lang }}</label>
+            {% endif %}
+        </div>
+        <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if submitted.get('cap_at_125') %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
         <p class="hint">{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         <div class="button-row"><button class="btn" type="submit">{{ 'Create group purchase'|lang }}</button>
         <a class="btn btn-secondary" href="{{ url_for('group_purchases.group_purchases_page') }}">{{ 'Cancel'|lang }}</a></div>
@@ -107,7 +110,6 @@
             {% if purchase.url %}<a href="{{ purchase.url }}" target="_blank" rel="noopener noreferrer">🔗 {{ 'Product link'|lang }}</a>{% endif %}
         </p>
     {% endif %}
-    {% set own_debt = purchase.debts|selectattr('member_id', 'equalto', session.member_id)|first %}
     <dl class="purchase-summary">
         <div><dt>{{ 'Order total'|lang }}</dt><dd>€{{ purchase.order_total|currency }}</dd>{% if purchase.cap_at_125 %}<small>{{ '€125 cap enabled'|lang }}</small>{% endif %}</div>
         <div><dt>{{ 'Your share'|lang }}</dt><dd>€{{ (own_debt.amount_owed if own_debt else 0)|currency }}</dd><small>{% if own_debt %}{{ ('Received' if own_debt.received_at else 'Pending')|lang }}{% else %}{{ 'No selection yet'|lang }}{% endif %}</small></div>
