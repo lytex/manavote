@@ -44,7 +44,7 @@
             <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if purchase.cap_at_125 %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
             <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ purchase.participant_limit or 5 }}" required></label>
             <h2>{{ 'Donation settings'|lang }}</h2>
-            <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"> {{ 'This is a donation'|lang }}</label>
+            <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"> {{ 'This is a donation, purchased goods will become property of MakeSpace'|lang }}</label>
             <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
                 <option value="fixed"{% if purchase.contribution_type == 'fixed' %} selected{% endif %}>Fixed</option>
                 <option value="percentage"{% if purchase.contribution_type == 'percentage' %} selected{% endif %}>Percentage</option>
