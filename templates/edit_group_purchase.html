@@ -8,8 +8,7 @@
         <label for="title">{{ 'Title'|lang }}</label><input id="title" name="title" maxlength="150" value="{{ purchase.title or '' }}" required>
         <label for="description">{{ 'Description'|lang }}</label><textarea id="description" name="description">{{ purchase.description or '' }}</textarea>
         <label for="url">{{ 'URL (optional)'|lang }}<input id="url" type="url" name="url" value="{{ purchase.url or '' }}">
-        <h2>{{ 'Payment method'|lang }}</h2>
-        <label for="payment_method">{{ 'Payment method (optional)'|lang }}</label><input id="payment_method" name="payment_method" maxlength="250" value="{{ purchase.payment_method or '' }}">
+        <label for="payment_method">{{ 'Payment method (optional)'|lang }}: For example: bank transfer, cash or PayPal</label><input id="payment_method" name="payment_method" maxlength="250" value="{{ purchase.payment_method or '' }}">
         <label for="deadline">{{ 'Order deadline (optional)'|lang }}: <input id="deadline" type="date" name="deadline" value="{{ purchase.deadline or '' }}"></label>
         <h2>{{ 'Components and prices'|lang }}</h2>
         {% for component in components %}

@@ -26,11 +26,8 @@
         <textarea id="description" name="description" placeholder="{{ 'Group purchase description placeholder'|lang }}">{{ submitted.get('description', '') }}</textarea>
         <label for="url">{{ 'URL (optional)'|lang }}</label>
         <input id="url" type="url" name="url" value="{{ submitted.get('url', '') }}" placeholder="{{ 'Product URL placeholder'|lang }}">
-        <h2>{{ 'Payment method'|lang }}</h2>
-        <label for="payment_method">{{ 'Payment method (optional)'|lang }}</label>
+        <label for="payment_method">{{ 'Payment method (optional)'|lang }}: For example: bank transfer, cash or PayPal</label>
         <input id="payment_method" name="payment_method" maxlength="250" value="{{ submitted.get('payment_method', '') }}" placeholder="{{ 'Payment method placeholder'|lang }}">
-        <label for="deadline">{{ 'Order deadline (optional)'|lang }}</label>
-        <input id="deadline" type="date" name="deadline" value="{{ submitted.get('deadline', '') }}">
         <h2>{{ 'Components and prices'|lang }}</h2>
         <p class="hint">{{ 'Component rows help'|lang }}</p>
         <div id="component-rows">
@@ -57,15 +54,18 @@
         <button id="add-cost" class="btn btn-secondary" type="button" style="margin-bottom:12px;">+ {{ 'Add shared cost'|lang }}</button><br>
         <div class="limits-section">
             <h2>{{ 'Limits'|lang }}</h2>
+            <label for="deadline">{{ 'Order deadline (optional)'|lang }}</label>
+            <input id="deadline" type="date" name="deadline" value="{{ submitted.get('deadline', '') }}">
             <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if submitted.get('cap_at_125') %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
             <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ submitted.get('participant_limit', '5') }}" required></label>
+            <p>{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
             <h2>{{ 'Donation settings'|lang }}</h2>
             <label><input type="checkbox" name="is_donation" value="1" style="width:auto;"{% if submitted.get('is_donation') %} checked{% endif %}> {{ 'This is a donation'|lang }}</label>
-            <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
             <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
                 <option value="fixed"{% if submitted.get('contribution_type') == 'fixed' %} selected{% endif %}>Fixed</option>
                 <option value="percentage"{% if submitted.get('contribution_type') == 'percentage' %} selected{% endif %}>Percentage</option>
             </select></label>
+            <label>{{ 'Fixed contribution per member'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ submitted.get('fixed_contribution', '2') }}" required></label>
             <p>{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         </div>
         <div class="button-row"><button class="btn" type="submit">{{ 'Create group purchase'|lang }}</button>
