@@ -126,7 +126,7 @@ Primary modules and responsibilities:
 - Multi-select polls (`allow_multiple = 1`): a member can hold more than one row per poll, one per selected option. Telegram (inline button tap, or the text command) toggles exactly the one option that action names, since each request there represents one discrete user action. The web checkbox form instead adds options (union with the member's prior selections) on every "Vote" click and never removes one that way, since a form submission always resends the browser's entire checkbox state rather than a single action; removing selections on the web requires the separate "Clear my votes" action
 
 ### Group purchases
-- `group_purchases`: title, description, creator, deadline, product URL, image, payment method, optional `join_member_limit`, and lifecycle status (`open`, `closed`, `ordered`, `received`).
+- `group_purchases`: title, description, creator, deadline, product URL, image, payment method, optional `join_member_limit`, `is_donation`, `contribution_type`, `fixed_contribution`, and `participant_limit`, and lifecycle status (`open`, `closed`, `ordered`, `received`).
 - `group_purchase_components`: named options with a unit price and stable display position.
 - `group_purchase_quantities`: one requested quantity per member and component.
 - `group_purchase_payments`: records that the purchase creator has received a participant's payment.
