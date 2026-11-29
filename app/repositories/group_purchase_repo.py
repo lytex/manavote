@@ -41,11 +41,11 @@ class GroupPurchaseRepository:
             WHERE c.group_purchase_id = ? AND q.quantity > 0 GROUP BY m.id, m.username, pp.received_at, d.delivered_at
             ORDER BY m.username COLLATE NOCASE''', (purchase_id,)).fetchall()
 
-    def create(self, title, description, deadline, url, image_filename, payment_method, member_id):
+    def create(self, title, description, deadline, url, image_filename, payment_method, member_id, is_donation=0, contribution_type='fixed', fixed_contribution=0, participant_limit=None):
         return self.conn.execute('''INSERT INTO group_purchases
-            (title, description, deadline, url, image_filename, payment_method, created_by)
-            VALUES (?, ?, ?, ?, ?, ?, ?)''',
-            (title, description, deadline or None, url or None, image_filename, payment_method or None, member_id)).lastrowid
+            (title, description, deadline, url, image_filename, payment_method, created_by, is_donation, contribution_type, fixed_contribution, participant_limit)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
+            (title, description, deadline or None, url or None, image_filename, payment_method or None, member_id, is_donation, contribution_type, fixed_contribution, participant_limit)).lastrowid
 
     def insert_components(self, purchase_id, components, *, start_position=0):
         self.conn.executemany('INSERT INTO group_purchase_components (group_purchase_id, name, unit_price, position) VALUES (?, ?, ?, ?)',
@@ -55,9 +55,9 @@ class GroupPurchaseRepository:
         self.conn.executemany('INSERT INTO group_purchase_shared_costs (group_purchase_id, label, amount, position) VALUES (?, ?, ?, ?)',
             [(purchase_id, label, amount, position) for position, (label, amount) in enumerate(shared_costs)])
 
-    def update(self, purchase_id, title, description, deadline, url, image_filename, payment_method):
-        self.conn.execute('''UPDATE group_purchases SET title = ?, description = ?, deadline = ?, url = ?, image_filename = ?, payment_method = ? WHERE id = ?''',
-            (title, description, deadline or None, url or None, image_filename, payment_method or None, purchase_id))
+    def update(self, purchase_id, title, description, deadline, url, image_filename, payment_method, is_donation=0, contribution_type='fixed', fixed_contribution=0, participant_limit=None):
+        self.conn.execute('''UPDATE group_purchases SET title = ?, description = ?, deadline = ?, url = ?, image_filename = ?, payment_method = ?, is_donation = ?, contribution_type = ?, fixed_contribution = ?, participant_limit = ? WHERE id = ?''',
+            (title, description, deadline or None, url or None, image_filename, payment_method or None, is_donation, contribution_type, fixed_contribution, participant_limit, purchase_id))
 
     def update_components(self, updates):
         self.conn.executemany('UPDATE group_purchase_components SET name = ?, unit_price = ? WHERE id = ? AND group_purchase_id = ?', updates)

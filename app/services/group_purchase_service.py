@@ -175,7 +175,8 @@ def component_updates(purchase_id, components, values):
 
 
 def create_purchase(connection, *, title, description, deadline, product_url, image_filename,
-                    payment_method, member_id, components, shared_costs, join_member_limit=None, cap_at_125=False):
+                    payment_method, member_id, components, shared_costs, join_member_limit=None, cap_at_125=False,
+                    is_donation=0, contribution_type='fixed', fixed_contribution=0, participant_limit=None):
     join_member_limit = parse_join_member_limit(join_member_limit)
     error = validate_creation(title=title, components=components, deadline=deadline, product_url=product_url,
                               payment_method=payment_method, component_error=None, shared_cost_error=None)
@@ -183,7 +184,9 @@ def create_purchase(connection, *, title, description, deadline, product_url, im
         raise ValueError(error)
     repo = GroupPurchaseRepository(connection)
     with _transaction(connection):
-        purchase_id = repo.create(title, description, deadline, product_url, image_filename, payment_method, member_id)
+        purchase_id = repo.create(title, description, deadline, product_url, image_filename, payment_method, member_id,
+                                  is_donation=is_donation, contribution_type=contribution_type,
+                                  fixed_contribution=fixed_contribution, participant_limit=participant_limit)
         repo.set_join_limit(purchase_id, join_member_limit)
         repo.set_amount_cap(purchase_id, cap_at_125)
         repo.insert_components(purchase_id, components)
@@ -297,7 +300,8 @@ def validate_component_additions(updates, names, prices):
 
 def edit_purchase(connection, *, purchase_id, member_id, is_admin, title, description,
                   deadline, product_url, image_filename, payment_method, updates, shared_costs,
-                  new_components=(), join_member_limit=None, cap_at_125=None):
+                  new_components=(), join_member_limit=None, cap_at_125=None,
+                  is_donation=0, contribution_type='fixed', fixed_contribution=0, participant_limit=None):
     join_member_limit = parse_join_member_limit(join_member_limit)
     if manageable_purchase(connection, purchase_id, member_id, is_admin) is None:
         raise ValueError('Only the creator or an admin can edit this group purchase')
@@ -309,7 +313,9 @@ def edit_purchase(connection, *, purchase_id, member_id, is_admin, title, descri
         existing = repo.components(purchase_id)
         if len(existing) + len(additions) > 30:
             raise ValueError('A group purchase can have at most 30 components')
-        repo.update(purchase_id, title, description, deadline, product_url, image_filename, payment_method)
+        repo.update(purchase_id, title, description, deadline, product_url, image_filename, payment_method,
+                    is_donation=is_donation, contribution_type=contribution_type,
+                    fixed_contribution=fixed_contribution, participant_limit=participant_limit)
         repo.set_join_limit(purchase_id, join_member_limit)
         if cap_at_125 is not None:
             repo.set_amount_cap(purchase_id, cap_at_125)

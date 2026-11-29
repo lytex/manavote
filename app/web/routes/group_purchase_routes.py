@@ -115,6 +115,10 @@ def group_purchases_page():
                         conn, title=title, description=description, deadline=deadline, product_url=product_url,
                         image_filename=image_filename, payment_method=payment_method, member_id=session["member_id"],
                         components=components, shared_costs=shared_costs, join_member_limit=join_member_limit, cap_at_125=cap_at_125,
+                        is_donation=request.form.get('is_donation') == '1',
+                        contribution_type=request.form.get('contribution_type') or 'fixed',
+                        fixed_contribution=float(request.form.get('fixed_contribution') or 0),
+                        participant_limit=int(request.form.get('participant_limit') or 5),
                     )
                     creator = session["username"].split("@")[0]
                     option_lines = "\n".join(
@@ -211,6 +215,10 @@ def edit_purchase(purchase_id):
             product_url = request.form.get("url", "").strip()
             payment_method = request.form.get("payment_method", "").strip()
             cap_at_125 = request.form.get('cap_at_125') == '1'
+            is_donation = request.form.get('is_donation') == '1'
+            contribution_type = request.form.get('contribution_type') or 'fixed'
+            fixed_contribution = float(request.form.get('fixed_contribution') or 0)
+            participant_limit = int(request.form.get('participant_limit') or 5)
             component_updates, invalid_component = purchases_service.component_updates(
                 purchase_id, components,
                 [(request.form.get(f"component_name_{c['id']}", ""), request.form.get(f"component_price_{c['id']}", "0")) for c in components],
@@ -259,6 +267,8 @@ def edit_purchase(purchase_id):
                             image_filename=new_image or image_filename, payment_method=payment_method,
                             updates=component_updates, shared_costs=shared_costs, new_components=new_components,
                             join_member_limit=join_member_limit, cap_at_125=cap_at_125,
+                            is_donation=is_donation, contribution_type=contribution_type,
+                            fixed_contribution=fixed_contribution, participant_limit=participant_limit,
                         )
                         saved = True
                     except ValueError as exc:

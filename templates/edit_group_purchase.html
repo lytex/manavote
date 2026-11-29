@@ -3,7 +3,7 @@
 
 <div class="card">
     <h1>{{ 'Edit group purchase'|lang }}</h1>
-    <form method="post" enctype="multipart/form-data" data-protect-changes data-draft-key="group:edit:{{ purchase.id }}" data-draft-fields="title description url payment_method deadline join_member_limit cap_at_125 component_name_* component_price_* new_component_name new_component_price cost_label cost_amount">
+    <form method="post" enctype="multipart/form-data" data-protect-changes data-draft-key="group:edit:{{ purchase.id }}" data-draft-fields="title description url payment_method deadline join_member_limit cap_at_125 is_donation contribution_type fixed_contribution participant_limit component_name_* component_price_* new_component_name new_component_price cost_label cost_amount">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label for="title">{{ 'Title'|lang }}</label><input id="title" name="title" maxlength="150" value="{{ purchase.title or '' }}" required>
         <label for="description">{{ 'Description'|lang }}</label><textarea id="description" name="description">{{ purchase.description or '' }}</textarea>
@@ -43,6 +43,19 @@
         <label for="join-member-limit">{{ 'Close joining after this many members (optional)'|lang }}</label>
         <input id="join-member-limit" name="join_member_limit" type="number" min="1" max="10000" value="{{ purchase.join_member_limit or '' }}">
         <label><input type="checkbox" name="cap_at_125" value="1" style="width:auto;"{% if purchase.cap_at_125 %} checked{% endif %}> {{ 'Close joining at €125 total'|lang }}</label>
+        <div class="donation-options" style="margin:8px 0; padding:8px; background:#3a3a3a; border-radius:4px;">
+            <label><input type="checkbox" name="is_donation" value="1"{% if purchase.is_donation %} checked{% endif %}> {{ 'This is a donation'|lang }}</label>
+            {% if purchase.is_donation %}
+                <div style="margin-top:4px;">
+                    <label>{{ 'Fixed contribution'|lang }} (€)<input type="number" name="fixed_contribution" min="0" max="10000" step="0.01" value="{{ purchase.fixed_contribution or 2 }}" required></label>
+                    <label>{{ 'Participant limit'|lang }}<input type="number" name="participant_limit" min="1" max="1000" value="{{ purchase.participant_limit or 5 }}" required></label>
+                    <label>{{ 'Contribution type'|lang }}<select name="contribution_type">
+                        <option value="fixed"{% if purchase.contribution_type == 'fixed' %} selected{% endif %}>Fixed</option>
+                        <option value="percentage"{% if purchase.contribution_type == 'percentage' %} selected{% endif %}>Percentage</option>
+                    </select></label>
+                </div>
+            {% endif %}
+        </div>
         <p>{{ 'Includes goods and shared costs. Selections above €125 are rejected; joining closes at €125.'|lang }}</p>
         <div class="button-row">
             <button class="btn" type="submit">{{ 'Save'|lang }}</button>
